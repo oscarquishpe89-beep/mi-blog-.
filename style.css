@@ -1,0 +1,294 @@
+/*
+  ==================================================
+  ESTILOS GLOBALES Y CENTRADO DE LA PÁGINA
+  ==================================================
+*/
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    min-height: 100vh;
+    position: relative;
+    /* Evita el color de respaldo del body para que #particles-js lo maneje */
+    background-color: transparent; 
+}
+
+/* -------------------------------------------
+   ESTILOS DE PARTICULAS Y FONDO
+----------------------------------------------*/
+
+#particles-js {
+    position: fixed; 
+    width: 100%;
+    height: 100%;
+    /* La URL de la imagen que proporcionaste es muy larga. 
+       Asegúrate de que sea accesible o usa una más corta si da problemas. */
+    background-image: url('https://img.freepik.com/fotos-premium/no-hay-humanos-playa-al-aire-libre-paisaje-arboles-nubes-cielo-oceano-arena-palmera-puesta-sol-horizonte-rocoso-orilla-agua_943872-887.jpg?semt=ais_hybrid&w=740&q=80'); 
+    background-color: #2c3e50; 
+    background-repeat: no-repeat;
+    background-size: cover; 
+    background-position: center center;
+    z-index: -1; 
+}
+
+/* -------------------------------------------
+   ESTILOS DEL CONTENIDO DEL BLOG (index.html)
+----------------------------------------------*/
+
+.blog-content {
+ position: relative;
+ z-index: 1; 
+ max-width: 800px;
+ margin: 0 auto; /* Asegura centrado horizontal */
+ padding: 20px;
+ background-color: rgba(255, 255, 255, 0.8);
+    /* ... otros estilos ... */
+ 
+    /* 🚨 ESTABLECE EL MARGEN SUPERIOR A CERO O QUÍTALO POR COMPLETO */
+ margin-top: 0 !important; 
+ 
+ margin-bottom: 30px; 
+}
+
+/* -------------------------------------------
+   ESTILOS DE PRESENTACIÓN (presentacion.html)
+----------------------------------------------*/
+
+/* Definición de la animación Bounce */
+@keyframes bounceIn {
+    0% { opacity: 0; transform: translate(-50%, -50%) scale(0.3); }
+    50% { opacity: 0.9; transform: translate(-50%, -50%) scale(1.05); }
+    70% { opacity: 1; transform: translate(-50%, -50%) scale(0.9); }
+    100% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+
+.presentacion-container {
+    max-width: 600px;
+    padding: 40px;
+    /* 🚨 Fondo semi-transparente combinado (0.7 es 70% opaco) */
+    background-color: rgba(255, 255, 255, 0.7); 
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5); 
+    text-align: center;
+    
+    /* Centrado absoluto */
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 10; 
+    
+    /* Aplicar la animación de bounce */
+    animation: bounceIn 1s ease-out forwards;
+}
+
+/*
+  ==================================================
+  CENTRADOS DE TEXTO Y TÍTULOS (SÓLO H1 y H2 con color)
+  ==================================================
+*/
+
+/* 1. Regla específica para H1 y H2 con el color llamativo */
+h1, h2 {
+    text-align: center;
+    color: #795a05; /* ¡Color llamativo SÓLO para títulos! */
+}
+
+/* 2. Regla para Párrafos (P) con el color estándar */
+p {
+    text-align: center;
+    color: #3d28fd; /* Color estándar para párrafos */
+}
+
+/* 3. Estilo para la línea divisoria de H2 (opcional, pero recomendado para consistencia) */
+h2 {
+    /* Mantenemos tus estilos de la línea divisoria */
+    border-bottom: 2px solid #007BFF; /* Línea del mismo color que el título */
+    padding-bottom: 5px;
+    margin-top: 30px;
+}
+
+h1 {
+    margin-top: 0; 
+    padding-top: 10px; 
+}
+
+/* Estilo del H1 en la presentación */
+.presentacion-container h1 {
+    color: #007BFF;
+    margin-bottom: 20px;
+    border-bottom: none; 
+}
+
+h2 {
+    border-bottom: 2px solid #B3D9FF; 
+    padding-bottom: 5px;
+    margin-top: 30px;
+}
+
+/* Estilos combinados para la imagen y el efecto hover */
+img {
+    max-width: 100%;
+    height: auto;
+    display: block; 
+    margin: 15px auto; 
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); 
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+}
+
+img:hover {
+    transform: scale(1.03); 
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2); 
+    cursor: pointer;
+}
+
+ul {
+    width: fit-content; 
+    margin: 0 auto 20px auto; 
+    text-align: left;
+    padding-left: 20px;
+}
+
+/* Estilo del botón */
+.boton-entrar {
+    display: inline-block;
+    padding: 12px 25px;
+    margin-top: 25px;
+    background-color: #28a745; 
+    color: white;
+    text-decoration: none; 
+    font-size: 1.1em;
+    font-weight: bold;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+}
+
+.boton-entrar:hover {
+    background-color: #1e7e34; 
+}/*
+  ==================================================
+  ANIMACIÓN FANTASMA (Ghost Fade-In) PARA EL BLOG PRINCIPAL
+  ==================================================
+*/
+
+/* 1. Definición del efecto de animación */
+@keyframes ghostFadeIn {
+    0% {
+        opacity: 0;
+        /* Mueve el texto 20px hacia arriba, como si estuviera flotando */
+        transform: translateY(20px); 
+    }
+    100% {
+        opacity: 1;
+        /* Vuelve a su posición original */
+        transform: translateY(0); 
+    }
+}
+
+/* 2. Aplicación de la animación a los contenedores principales y texto */
+/* Aplicamos la animación al contenido del blog y la hacemos gradual */
+.blog-content {
+    /* Mantenemos tus estilos existentes */
+    position: relative; 
+    z-index: 1; 
+    max-width: 800px;
+    margin: 0 auto; 
+    padding: 20px;
+    background-color: rgba(255, 255, 255, 0.8); 
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.1); 
+    margin-top: 30px; 
+    margin-bottom: 30px;
+    
+    /* 🚨 Aplicar animación de fantasma al contenedor completo */
+    animation: ghostFadeIn 1.5s ease-out; /* Dura 1.5 segundos */
+}
+
+/* 3. Asegurarse de que los elementos internos también usen la transición */
+/* Esto es solo una precaución, pero ayuda a asegurar que todos los elementos internos
+   respeten la animación de su padre */
+.blog-content h1, 
+.blog-content h2, 
+.blog-content p, 
+.blog-content ul, 
+.blog-content img {
+    /* Si la animación no se aplica bien a todo el texto, 
+       elimina la línea 'animation' del .blog-content y 
+       añádela a este selector. */
+    opacity: 1; /* Asegura el estado final */
+}
+/*
+  ==================================================
+  ANIMACIÓN DESLIZAMIENTO DE DERECHA A CENTRO
+  ==================================================
+*/
+
+/* 1. Definición del efecto de animación */
+@keyframes slideInRight {
+    0% {
+        opacity: 0;
+        /* Mueve el texto 100 píxeles a la derecha del centro */
+        transform: translateX(100px); 
+    }
+    100% {
+        opacity: 1;
+        /* Vuelve a su posición horizontal normal (centro) */
+        transform: translateX(0); 
+    }
+}
+
+/* 2. Aplicación de la animación a los párrafos dentro del blog */
+.blog-content p {
+    /* El valor de 1.2s es la duración, ease-out hace que se detenga suavemente */
+    animation: slideInRight 1.2s ease-out; 
+    /* Asegura que la animación se mantenga después de terminar */
+    animation-fill-mode: forwards; 
+    /* Inicialmente invisible, la animación lo hará aparecer */
+    opacity: 0;
+}
+
+/* 3. Ajuste para que los títulos y listas no se afecten igual si ya tienen otra animación */
+/* Para que la animación de "Fantasma" que tenías antes (si la mantienes) 
+   no interfiera o para asegurarnos de que el texto se vea bien. */
+.blog-content h1, 
+.blog-content h2, 
+.blog-content ul {
+    opacity: 1; /* Asegura visibilidad si no tienen una animación específica */
+}
+/*
+  ==================================================
+  ANIMACIÓN DE GIRO (Spin-In) PARA TÍTULOS (H1 y H2)
+  ==================================================
+*/
+
+/* 1. Definición del efecto de animación */
+@keyframes spinIn {
+    0% {
+        opacity: 0;
+        /* Rota el título 10 grados y lo hace pequeño */
+        transform: scale(0.5) rotate(-10deg); 
+    }
+    100% {
+        opacity: 1;
+        /* Vuelve a su tamaño y rotación normal */
+        transform: scale(1) rotate(0deg); 
+    }
+}
+
+/* 2. Aplicación de la animación al H1 */
+.blog-content h1 {
+    /* El valor de 1s es la duración, ease-out hace que se detenga suavemente */
+    animation: spinIn 1s ease-out; 
+    animation-fill-mode: forwards; 
+    opacity: 0; /* Inicialmente invisible */
+}
+
+/* 3. Aplicación de la animación a los H2 (Subtítulos) */
+.blog-content h2 {
+    /* Damos un pequeño retraso (0.3s) para que aparezca después del H1 */
+    animation: spinIn 1s ease-out 0.3s; 
+    animation-fill-mode: forwards; 
+    opacity: 0; /* Inicialmente invisible */
+}
